@@ -1,0 +1,37 @@
+{
+  "release_checklist": {
+    "description": "Five-task release plan: inventory fans out to owners and drafting, verification joins them. Engineer role throughout.",
+    "proposal": {
+      "tasks": [
+        {"id": "inventory", "title": "Read release inventory", "tool": "read_inventory", "depends_on": []},
+        {"id": "draft", "title": "Draft release notes", "tool": "draft_summary", "depends_on": ["inventory"]},
+        {"id": "owners", "title": "Confirm service owners", "tool": "read_inventory", "depends_on": ["inventory"]},
+        {"id": "verify", "title": "Run verification checks", "tool": "verify_checks", "depends_on": ["draft"]},
+        {"id": "summary", "title": "Assemble sign-off summary", "tool": "draft_summary", "depends_on": ["owners", "verify"]}
+      ]
+    }
+  },
+  "data_pipeline": {
+    "description": "Five-task data plan: ingest feeds two independent checks, both joined by the report. Engineer role.",
+    "proposal": {
+      "tasks": [
+        {"id": "extract", "title": "Extract source inventory", "tool": "read_inventory", "depends_on": []},
+        {"id": "ingest", "title": "Stage rows for ingestion", "tool": "draft_summary", "depends_on": ["extract"]},
+        {"id": "profile", "title": "Profile row distributions", "tool": "draft_summary", "depends_on": ["ingest"]},
+        {"id": "checks", "title": "Run data quality checks", "tool": "verify_checks", "depends_on": ["ingest"]},
+        {"id": "report", "title": "Publish quality report draft", "tool": "draft_summary", "depends_on": ["profile", "checks"]}
+      ]
+    }
+  },
+  "incident_triage": {
+    "description": "Four-task incident plan. The final notice needs the operator role, so an engineer's run is denied at that step.",
+    "proposal": {
+      "tasks": [
+        {"id": "collect", "title": "Collect affected services", "tool": "read_inventory", "depends_on": []},
+        {"id": "hypothesis", "title": "Draft root-cause hypotheses", "tool": "draft_summary", "depends_on": ["collect"]},
+        {"id": "verify", "title": "Verify hypotheses against checks", "tool": "verify_checks", "depends_on": ["hypothesis"]},
+        {"id": "notify", "title": "Notify stakeholders", "tool": "publish_notice", "depends_on": ["verify"]}
+      ]
+    }
+  }
+}
