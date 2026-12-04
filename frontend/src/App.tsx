@@ -7,6 +7,7 @@ import ApiExplorer, { operationsFrom } from "./ApiExplorer";
 import DagView from "./DagView";
 import Knowledge from "./Knowledge";
 import Quiz from "./Quiz";
+import BookLink from "./BookLink";
 import { ApiError, apiRequest, newIdempotencyKey } from "./api";
 import { budgetPercent, countStates, formatLatency, label, outcomeSentence } from "./format";
 import { clampStep, layoutDag, previewNodes, stateAt, type DagNode } from "./graph";
@@ -15,7 +16,7 @@ import type {
   ApiOperation, Limits, PlannerInfo, Planner, RunRecord, Scenario, Session, Template, TemplateInfo, ToolInfo,
 } from "./types";
 
-const knowledgePages = ["About this Project", "Code Explained", "Tools & Frameworks", "Term Glossary", "API Explorer"];
+const knowledgePages = ["About this Project", "From the Book", "Code Explained", "Tools & Frameworks", "Term Glossary", "API Explorer"];
 const workspacePages = ["Plan Lab", "Run History"];
 const scenarios: Scenario[] = [
   "none", "transient_failure", "timeout_then_retry", "retries_exhausted", "unknown_outcome",
@@ -397,7 +398,8 @@ export default function App() {
           {page === "API Explorer" && (
             <ApiExplorer operations={operations} onRefresh={refreshOperations} error={operationsError} />
           )}
-          {page === "Check My Understanding" && <Quiz />}
+          {page === "From the Book" && <BookLink />}
+        {page === "Check My Understanding" && <Quiz />}
           <footer><span>P06 · local fixture mode · live Azure not verified</span><span>UI 5206</span></footer>
         </main>
       </div>
