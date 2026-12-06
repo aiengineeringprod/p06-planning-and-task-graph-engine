@@ -52,6 +52,15 @@ test("plans, replays and documents the running application", async ({ page }) =>
 
   await page.getByRole("button", { name: "Check My Understanding", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Check My Understanding" })).toBeVisible();
+  const grade = page.getByRole("button", { name: "Check all 7 answers" });
+  await expect(grade).toBeDisabled();
+  const questions = page.locator("article.question");
+  await expect(questions).toHaveCount(7);
+  for (let index = 0; index < 7; index += 1) {
+    await questions.nth(index).getByRole("button").first().click();
+  }
+  await grade.click();
+  await expect(page.getByRole("status")).toContainText("/ 7 correct");
   await page.screenshot({ path: join(screenshots, "understanding.png"), fullPage: true });
 
   expect(failures).toEqual([]);

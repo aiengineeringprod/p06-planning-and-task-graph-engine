@@ -1,5 +1,32 @@
 # Verification
 
+## Current isolated fixture Compose release
+
+The 2026-12-05 working-tree campaign passed **89 backend, 27 frontend and 1
+browser test**, with zero skipped tests. Images built successfully; the
+Compose-served UI passed readiness, 13-path OpenAPI and Swagger smoke checks.
+The browser completed the transient-failure plan, verified engineer refusal
+at the operator-only publication tool, rejected a cycle before execution,
+visited learning/API pages and graded all seven quiz answers.
+Five current captures are persisted in `docs/screenshots/` and linked from the README.
+
+[Machine-readable report](../../../quality/ci-checks/p06-browser-release/results.json)
+and redacted sibling logs record the commands and cleanup.
+Source SHA-256: `3f850650cfca0bae59847785637c2ba8ad5efcc94a40d4ce9bb9e3dfe808d672`.
+Owned namespace: `ci-p06-abc159ba8287`; cleanup passed.
+
+Run `python3 .github/scripts/compose_ci.py --project-id p06 --browser` from the
+project root. The standalone runner selects a learning-lab engineer credential
+instead of the canonical operator alias, preserving the permission-denial scenario.
+Credentials come from a temporary example-based configuration, never the real `.env`.
+Existing databases and volumes were not changed.
+Live Azure, hosted Actions, clean-checkout reproduction, collector query,
+load/latency, mobile layout and independent acceptance remain unverified.
+
+## Historical native verification
+
+The remaining sections describe the original native run, not the current campaign.
+
 Date: 2026-12-03. Contract `p06.v1`. Everything below was run in this workspace unless marked otherwise.
 
 ## Environment actually used
@@ -75,7 +102,7 @@ Not covered: fuzzing, a published injection corpus, and red-team review.
 - Partial completion: cancellation and deadline tests leave some tasks succeeded and the rest settled.
 - Regression evaluation on a versioned dataset, and load tests with declared concurrency: **not done**.
 
-## Not verified
+## Historical unverified items
 
 - **Docker Compose**: not built or run; `docker compose config` was not executed (Docker unresponsive). Only the YAML structure was parsed.
 - **Dockerfile builds**: not built. The wheel install was checked with `pip wheel`.
